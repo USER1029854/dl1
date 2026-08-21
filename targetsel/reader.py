@@ -71,6 +71,9 @@ class ChainReader:
     def token_decimals(self, chain_id: int, token: str) -> int:
         return self.es.token_decimals(chain_id, token)
 
+    def token_total_supply(self, chain_id: int, token: str) -> int:
+        return self.es.token_total_supply(chain_id, token)
+
     def get_source(self, chain_id: int, address: str) -> dict:
         try:
             return self.es.get_source(chain_id, address)

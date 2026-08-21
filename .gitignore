@@ -12,8 +12,8 @@ venv/
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
-# Local run artifacts (state snapshots, logs) — keep examples/ only
-out/*.jsonl
-out/state/
+# Local run artifacts (snapshots, logs, generated reports) — keep only .gitkeep.
+# The committed candidate report lives at repo root (CANDIDATES.md / candidates.json).
+out/*
 !out/.gitkeep
 examples/output/_*

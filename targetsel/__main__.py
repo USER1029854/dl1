@@ -226,6 +226,35 @@ def cmd_rates(args):
             print(f"  {s:20s} rejected={c}")
 
 
+def cmd_candidates(args):
+    from . import candidates as C
+    ctx = _load_ctx(args)
+    now_ts, ts_iso = _now(); ctx["ts_iso"] = ts_iso
+    reader, prices = _reader_prices()
+    ctx["prev_snapshot"] = monitor.flatten_impls(monitor.load_snapshot(args.out))
+    records = []
+    for prot in ctx["watchlist"]["protocols"]:
+        try:
+            records.append(C.collect(reader, prices, prot, ctx, now_ts))
+        except Exception as e:
+            print(f"  ! {prot['name']}: {type(e).__name__}: {e}")
+    # rank: promote/hold first by EV desc, rejected last
+    def keyf(r):
+        ev = r["ev"]["rank_score"] if r["ev"] else -1e18
+        tier = 0 if r["decision"].startswith("PROMOTE") else (1 if r["decision"].startswith("HOLD") else 2)
+        return (tier, -ev)
+    records.sort(key=keyf)
+    md = C.render_markdown(records, ts_iso, reader.request_count)
+    os.makedirs(args.out, exist_ok=True)
+    md_path = os.path.join(args.out, "candidates.md")
+    json_path = os.path.join(args.out, "candidates.json")
+    from .config import redact
+    open(md_path, "w").write(redact(md))
+    open(json_path, "w").write(redact(json.dumps({"generated_at": ts_iso, "candidates": records}, indent=2)))
+    print(md)
+    print(f"\n[written to {md_path} and {json_path}]")
+
+
 def cmd_selftest(args):
     from . import _selftest
     _selftest.run()
@@ -248,6 +277,7 @@ def build_parser():
     df = sub.add_parser("diff"); df.add_argument("--save", action="store_true"); df.set_defaults(func=cmd_diff)
     sub.add_parser("dormant").set_defaults(func=cmd_dormant)
     sub.add_parser("rates").set_defaults(func=cmd_rates)
+    sub.add_parser("candidates").set_defaults(func=cmd_candidates)
     sub.add_parser("selftest").set_defaults(func=cmd_selftest)
     return p
 

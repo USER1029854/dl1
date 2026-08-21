@@ -1,0 +1,652 @@
+{
+  "generated_at": "2026-08-21T12:40:45+00:00",
+  "candidates": [
+    {
+      "protocol": "lido",
+      "category": "lst",
+      "value_model": "stETH is a rebasing claim on ETH staked via the node-operator registry. Live value here sums the buffered ETH held by the stETH contract (a lower bound; total pooled ETH ~ stETH.totalSupply, ~9.5M ETH). Audit value = share/ETH accounting, the withdrawal queue, and the oracle report path.",
+      "program": {
+        "key": "lido",
+        "venue": "immunefi",
+        "url": "https://immunefi.com/bug-bounty/lido/",
+        "ceiling_usd": 2000000.0,
+        "severity_floor_usd": 10000.0,
+        "scope_status": "unknown",
+        "verify_at_promotion": true
+      },
+      "chains": [
+        "ethereum"
+      ],
+      "contracts": [
+        {
+          "chain_id": 1,
+          "chain": "ethereum",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "role": "stETH",
+          "is_proxy": true,
+          "implementation": "0x028271e30a695c0527a0c50ca30603fed004cdb0",
+          "impl_resolution_method": "etherscan-getsourcecode",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 23812,
+          "skeleton_hash": "sha256:69630c3a4d5ce03fd7af52c219181d5c37d786b136ef235e77290ec1ab7a778d"
+        }
+      ],
+      "value_pool": [
+        {
+          "chain": 1,
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "asset": "stETH",
+          "amount": 9577396.8716,
+          "amount_usd": 22824756450.42,
+          "note": "stETH totalSupply = total pooled ETH under Lido, priced 1:1 as ETH (the real live value)"
+        }
+      ],
+      "live_value_usd": 22824756450.42,
+      "estimated_cost_usd": 520.0,
+      "signals": [
+        {
+          "selector": "freshness",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "no baseline, no reference, impl not fresh",
+          "computed": {
+            "chain_id": 1,
+            "proxy": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+            "current_impl": "0x028271e30a695c0527a0c50ca30603fed004cdb0",
+            "resolution": "etherscan-getsourcecode",
+            "impl_age_days": 51.0
+          }
+        },
+        {
+          "selector": "funded-unaudited",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "not funded-and-unaudited (value $22,824,756,450, 3 audits)",
+          "computed": {
+            "live_value_usd": 22824756450.42,
+            "published_audits": 3,
+            "verified": true
+          }
+        }
+      ],
+      "primary_selector": null,
+      "duplicate_risk": {
+        "probability": 0.827,
+        "line": "crowded \u2014 a correct finding here likely duplicates someone (P\u22480.83)",
+        "factors": {
+          "published_audits": 3,
+          "competition_entrants": 100,
+          "bounty_engagement": "high",
+          "deployment_age_days": 2072.6
+        }
+      },
+      "ev": null,
+      "prior_art": {
+        "protocol": "lido",
+        "published_audits": [
+          {
+            "auditor": "MixBytes",
+            "year": 2023,
+            "url": "https://github.com/lidofinance/audits"
+          },
+          {
+            "auditor": "Statemind",
+            "year": 2023,
+            "url": "https://github.com/lidofinance/audits"
+          },
+          {
+            "auditor": "Certora (formal)",
+            "year": 2023,
+            "url": "https://github.com/lidofinance/audits"
+          }
+        ],
+        "competitions": [
+          {
+            "venue": "immunefi-boost/oz",
+            "year": 2023,
+            "entrants_estimate": 100
+          }
+        ],
+        "bounty_engagement": "high",
+        "fork_of_heavily_reviewed": false,
+        "is_itself_heavily_forked": false,
+        "notes": "Withdrawal + oracle paths heavily reviewed. Verify audit index at promotion."
+      },
+      "incidents": [],
+      "decision": "HOLD \u2014 passes gate, no selector fired (monitor; promote on event)"
+    },
+    {
+      "protocol": "morpho-blue",
+      "category": "lending",
+      "value_model": "Morpho Blue is an immutable singleton; markets are isolated. Live value = sum of loan+collateral token balances held by the singleton. Audit value = the singleton's accounting (immutable, heavily reviewed -> price duplicate risk high) OR any newly-deployed vault/adapter on top (fresher, thinner coverage -> the interesting surface).",
+      "program": {
+        "key": "morpho",
+        "venue": "immunefi",
+        "url": "https://immunefi.com/bug-bounty/morpho/",
+        "ceiling_usd": 2500000.0,
+        "severity_floor_usd": 1000.0,
+        "scope_status": "unknown",
+        "verify_at_promotion": true
+      },
+      "chains": [
+        "base",
+        "ethereum"
+      ],
+      "contracts": [
+        {
+          "chain_id": 1,
+          "chain": "ethereum",
+          "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "role": "MorphoBlue (immutable)",
+          "is_proxy": false,
+          "implementation": null,
+          "impl_resolution_method": "not-a-proxy",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 15570,
+          "skeleton_hash": "sha256:36b58253082772139b29cebec846dbd066c862e5720de52245d266727e540145"
+        },
+        {
+          "chain_id": 8453,
+          "chain": "base",
+          "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "role": "MorphoBlue (immutable)",
+          "is_proxy": false,
+          "implementation": null,
+          "impl_resolution_method": "not-a-proxy",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 15570,
+          "skeleton_hash": "sha256:36b58253082772139b29cebec846dbd066c862e5720de52245d266727e540145"
+        }
+      ],
+      "value_pool": [
+        {
+          "chain": 1,
+          "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "asset": "USDC",
+          "amount": 93794443.7238,
+          "amount_usd": 93794443.72,
+          "note": "loan/collateral USDC held by the singleton"
+        },
+        {
+          "chain": 1,
+          "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "asset": "WETH",
+          "amount": 14678.8813,
+          "amount_usd": 34982563.07,
+          "note": "WETH held by the singleton"
+        }
+      ],
+      "live_value_usd": 128777006.8,
+      "estimated_cost_usd": 720.0,
+      "signals": [
+        {
+          "selector": "config-drift",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "impl skeleton identical across 2 readable deployments (in sync \u2014 no drift)",
+          "computed": {
+            "readable_deployments": [
+              {
+                "chain": "ethereum",
+                "chain_id": 1,
+                "proxy": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+                "impl": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+                "resolution": "not-a-proxy",
+                "skeleton": "sha256:36b58253082772139b29cebec846dbd066c862e5720de52245d266727e540145",
+                "nometa": "sha256:8b9139d8dc22eff6182d03794e0ed3ba8da75fc7c6fdf13aeb1c76d1b7cbc286",
+                "len": 15570
+              },
+              {
+                "chain": "base",
+                "chain_id": 8453,
+                "proxy": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+                "impl": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+                "resolution": "not-a-proxy",
+                "skeleton": "sha256:36b58253082772139b29cebec846dbd066c862e5720de52245d266727e540145",
+                "nometa": "sha256:d0bdf225b1b39da7772487e2870b2b488816aaf9fc9b2fc9422a933d9941a18c",
+                "len": 15570
+              }
+            ],
+            "unreadable_deployments": [],
+            "distinct_logic_groups": 1,
+            "majority_chains": [
+              "ethereum",
+              "base"
+            ],
+            "minority_deployments": [],
+            "likely_intended_variant": false
+          }
+        },
+        {
+          "selector": "funded-unaudited",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "not funded-and-unaudited (value $128,777,007, 4 audits)",
+          "computed": {
+            "live_value_usd": 128777006.8,
+            "published_audits": 4,
+            "verified": true
+          }
+        }
+      ],
+      "primary_selector": null,
+      "duplicate_risk": {
+        "probability": 0.97,
+        "line": "crowded \u2014 a correct finding here likely duplicates someone (P\u22480.97)",
+        "factors": {
+          "published_audits": 4,
+          "competition_entrants": 200,
+          "bounty_engagement": "high",
+          "deployment_age_days": 967.1
+        }
+      },
+      "ev": null,
+      "prior_art": {
+        "protocol": "morpho-blue",
+        "published_audits": [
+          {
+            "auditor": "Spearbit",
+            "year": 2023,
+            "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"
+          },
+          {
+            "auditor": "Cantina",
+            "year": 2023,
+            "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"
+          },
+          {
+            "auditor": "OpenZeppelin",
+            "year": 2023,
+            "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"
+          },
+          {
+            "auditor": "Certora (formal)",
+            "year": 2023,
+            "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"
+          }
+        ],
+        "competitions": [
+          {
+            "venue": "cantina",
+            "year": 2023,
+            "entrants_estimate": 200
+          }
+        ],
+        "bounty_engagement": "high",
+        "fork_of_heavily_reviewed": false,
+        "is_itself_heavily_forked": true,
+        "notes": "Immutable singleton is a solved problem for duplicate purposes; drift the attention to vaults/adapters built ON it, which are fresher and thinner-reviewed."
+      },
+      "incidents": [],
+      "decision": "HOLD \u2014 passes gate, no selector fired (monitor; promote on event)"
+    },
+    {
+      "protocol": "aave-v3",
+      "category": "lending",
+      "value_model": "Reserves live in the aToken contracts, not the Pool \u2014 the Pool itself holds dust. Live value = sum of each reserve's underlying held by its aToken. Audit value = any path that mints/burns aTokens or moves reserves without matching debt, or that corrupts the interest-rate/health accounting.",
+      "program": {
+        "key": "aave-v3",
+        "venue": "immunefi",
+        "url": "https://immunefi.com/bug-bounty/aave/",
+        "ceiling_usd": 1000000.0,
+        "severity_floor_usd": 20000.0,
+        "scope_status": "unknown",
+        "verify_at_promotion": true
+      },
+      "chains": [
+        "arbitrum",
+        "avalanche",
+        "base",
+        "ethereum",
+        "optimism",
+        "polygon"
+      ],
+      "contracts": [
+        {
+          "chain_id": 1,
+          "chain": "ethereum",
+          "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+          "role": "Pool",
+          "is_proxy": true,
+          "implementation": "0x728a138a4823392c2efa55e028d434f526fe03cf",
+          "impl_resolution_method": "etherscan-getsourcecode",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 21134,
+          "skeleton_hash": "sha256:6a8d554f704ecdb1ca69a4facaf0af81968d21753ac9d8cf0f5edaf7593a4618"
+        },
+        {
+          "chain_id": 137,
+          "chain": "polygon",
+          "address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "role": "Pool",
+          "is_proxy": true,
+          "implementation": "0x6030db989d47cd74fc17bb6f4fcd3a8b29fee57e",
+          "impl_resolution_method": "etherscan-getsourcecode",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 21134,
+          "skeleton_hash": "sha256:6a8d554f704ecdb1ca69a4facaf0af81968d21753ac9d8cf0f5edaf7593a4618"
+        },
+        {
+          "chain_id": 42161,
+          "chain": "arbitrum",
+          "address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "role": "Pool",
+          "is_proxy": true,
+          "implementation": "0xf05fd3cc911b4c5e36e53c00354f645e22922c9a",
+          "impl_resolution_method": "etherscan-getsourcecode",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 22430,
+          "skeleton_hash": "sha256:2540b0060ce38617ae3b6074d6369d1d41f81af9465d0b0be5d3da45b0deaf9c"
+        },
+        {
+          "chain_id": 10,
+          "chain": "optimism",
+          "address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "role": "Pool",
+          "is_proxy": true,
+          "implementation": "0x66185e53343336d4faea5317d1fcca103dd4088d",
+          "impl_resolution_method": "etherscan-getsourcecode",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 22430,
+          "skeleton_hash": "sha256:2540b0060ce38617ae3b6074d6369d1d41f81af9465d0b0be5d3da45b0deaf9c"
+        },
+        {
+          "chain_id": 8453,
+          "chain": "base",
+          "address": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+          "role": "Pool",
+          "is_proxy": true,
+          "implementation": "0xa4abc5fcba6d0d7e3d144d6dbf6cb6128599dfdb",
+          "impl_resolution_method": "etherscan-getsourcecode",
+          "verified": true,
+          "decompilable": true,
+          "code_len": 22430,
+          "skeleton_hash": "sha256:2540b0060ce38617ae3b6074d6369d1d41f81af9465d0b0be5d3da45b0deaf9c"
+        },
+        {
+          "chain_id": 43114,
+          "chain": "avalanche",
+          "address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+          "role": "Pool",
+          "is_proxy": true,
+          "implementation": "0x6cddff90124ba51afac5715314db7c9546b32204",
+          "impl_resolution_method": "etherscan-getsourcecode",
+          "verified": true,
+          "decompilable": false,
+          "code_len": 0,
+          "skeleton_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "value_pool": [
+        {
+          "chain": 1,
+          "address": "0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c",
+          "asset": "USDC",
+          "amount": 182245600.7597,
+          "amount_usd": 182245600.76,
+          "note": "aEthUSDC holds the USDC reserve"
+        },
+        {
+          "chain": 1,
+          "address": "0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
+          "asset": "WETH",
+          "amount": 340145.7169,
+          "amount_usd": 810631870.98,
+          "note": "aEthWETH holds the WETH reserve"
+        }
+      ],
+      "live_value_usd": 992877471.74,
+      "estimated_cost_usd": 1520.0,
+      "signals": [
+        {
+          "selector": "config-drift",
+          "fired": true,
+          "strength": 0.4,
+          "basis": "impl skeleton differs across 5 readable deployments: 2 distinct logic groups; minority = ['ethereum', 'polygon']  [balanced split -> likely INTENDED variant, price low]",
+          "computed": {
+            "readable_deployments": [
+              {
+                "chain": "ethereum",
+                "chain_id": 1,
+                "proxy": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+                "impl": "0x728a138a4823392c2efa55e028d434f526fe03cf",
+                "resolution": "etherscan-getsourcecode",
+                "skeleton": "sha256:6a8d554f704ecdb1ca69a4facaf0af81968d21753ac9d8cf0f5edaf7593a4618",
+                "nometa": "sha256:58762d2da4f00b1a53ff414840336d4893d2efdcbc4a185af71a89f1fb6ac5d2",
+                "len": 21134
+              },
+              {
+                "chain": "polygon",
+                "chain_id": 137,
+                "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+                "impl": "0x6030db989d47cd74fc17bb6f4fcd3a8b29fee57e",
+                "resolution": "etherscan-getsourcecode",
+                "skeleton": "sha256:6a8d554f704ecdb1ca69a4facaf0af81968d21753ac9d8cf0f5edaf7593a4618",
+                "nometa": "sha256:cce9f8c1a08ca892d38a8e090c0a6dffd7b1bc0312cd6ffd1f010525e342537c",
+                "len": 21134
+              },
+              {
+                "chain": "arbitrum",
+                "chain_id": 42161,
+                "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+                "impl": "0xf05fd3cc911b4c5e36e53c00354f645e22922c9a",
+                "resolution": "etherscan-getsourcecode",
+                "skeleton": "sha256:2540b0060ce38617ae3b6074d6369d1d41f81af9465d0b0be5d3da45b0deaf9c",
+                "nometa": "sha256:339ee2bfcb716ea77f46d41069127831252f24e12df8ecc5cf979ae2e5fff58b",
+                "len": 22430
+              },
+              {
+                "chain": "optimism",
+                "chain_id": 10,
+                "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+                "impl": "0x66185e53343336d4faea5317d1fcca103dd4088d",
+                "resolution": "etherscan-getsourcecode",
+                "skeleton": "sha256:2540b0060ce38617ae3b6074d6369d1d41f81af9465d0b0be5d3da45b0deaf9c",
+                "nometa": "sha256:7efa6d28ca58282d76b197949a187f331a657c451faaf95c2ded38f8bfd0cfa7",
+                "len": 22430
+              },
+              {
+                "chain": "base",
+                "chain_id": 8453,
+                "proxy": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+                "impl": "0xa4abc5fcba6d0d7e3d144d6dbf6cb6128599dfdb",
+                "resolution": "etherscan-getsourcecode",
+                "skeleton": "sha256:2540b0060ce38617ae3b6074d6369d1d41f81af9465d0b0be5d3da45b0deaf9c",
+                "nometa": "sha256:cfe415581fddf652eeb546272702b9b0151ddea76b17912f9dcc43a7b7c9fff1",
+                "len": 22430
+              }
+            ],
+            "unreadable_deployments": [
+              {
+                "chain": "avalanche",
+                "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+                "reason": "EtherscanError: proxy.eth_getCode: NOTOK :: Free API access is not supported for this chain. Ple"
+              }
+            ],
+            "distinct_logic_groups": 2,
+            "majority_chains": [
+              "arbitrum",
+              "optimism",
+              "base"
+            ],
+            "minority_deployments": [
+              {
+                "chain": "ethereum",
+                "chain_id": 1,
+                "proxy": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+                "impl": "0x728a138a4823392c2efa55e028d434f526fe03cf",
+                "resolution": "etherscan-getsourcecode",
+                "skeleton": "sha256:6a8d554f704ecdb1ca69a4facaf0af81968d21753ac9d8cf0f5edaf7593a4618",
+                "nometa": "sha256:58762d2da4f00b1a53ff414840336d4893d2efdcbc4a185af71a89f1fb6ac5d2",
+                "len": 21134
+              },
+              {
+                "chain": "polygon",
+                "chain_id": 137,
+                "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+                "impl": "0x6030db989d47cd74fc17bb6f4fcd3a8b29fee57e",
+                "resolution": "etherscan-getsourcecode",
+                "skeleton": "sha256:6a8d554f704ecdb1ca69a4facaf0af81968d21753ac9d8cf0f5edaf7593a4618",
+                "nometa": "sha256:cce9f8c1a08ca892d38a8e090c0a6dffd7b1bc0312cd6ffd1f010525e342537c",
+                "len": 21134
+              }
+            ],
+            "likely_intended_variant": true
+          }
+        },
+        {
+          "selector": "freshness",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "no baseline, no reference, impl not fresh",
+          "computed": {
+            "chain_id": 1,
+            "proxy": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+            "current_impl": "0x728a138a4823392c2efa55e028d434f526fe03cf",
+            "resolution": "etherscan-getsourcecode",
+            "impl_age_days": 143.19
+          }
+        },
+        {
+          "selector": "freshness",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "no baseline, no reference, impl not fresh",
+          "computed": {
+            "chain_id": 137,
+            "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+            "current_impl": "0x6030db989d47cd74fc17bb6f4fcd3a8b29fee57e",
+            "resolution": "etherscan-getsourcecode",
+            "impl_age_days": 143.64
+          }
+        },
+        {
+          "selector": "freshness",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "no baseline, no reference, impl not fresh",
+          "computed": {
+            "chain_id": 42161,
+            "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+            "current_impl": "0xf05fd3cc911b4c5e36e53c00354f645e22922c9a",
+            "resolution": "etherscan-getsourcecode",
+            "impl_age_days": 143.21
+          }
+        },
+        {
+          "selector": "freshness",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "no baseline, no reference, impl not fresh",
+          "computed": {
+            "chain_id": 10,
+            "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+            "current_impl": "0x66185e53343336d4faea5317d1fcca103dd4088d",
+            "resolution": "etherscan-getsourcecode",
+            "impl_age_days": null
+          }
+        },
+        {
+          "selector": "freshness",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "no baseline, no reference, impl not fresh",
+          "computed": {
+            "chain_id": 8453,
+            "proxy": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+            "current_impl": "0xa4abc5fcba6d0d7e3d144d6dbf6cb6128599dfdb",
+            "resolution": "etherscan-getsourcecode",
+            "impl_age_days": null
+          }
+        },
+        {
+          "selector": "freshness",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "no baseline, no reference, impl not fresh",
+          "computed": {
+            "chain_id": 43114,
+            "proxy": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+            "current_impl": "0x6cddff90124ba51afac5715314db7c9546b32204",
+            "resolution": "etherscan-getsourcecode",
+            "impl_age_days": null
+          }
+        },
+        {
+          "selector": "funded-unaudited",
+          "fired": false,
+          "strength": 0.0,
+          "basis": "not funded-and-unaudited (value $992,877,472, 5 audits)",
+          "computed": {
+            "live_value_usd": 992877471.74,
+            "published_audits": 5,
+            "verified": true
+          }
+        }
+      ],
+      "primary_selector": "config-drift",
+      "duplicate_risk": {
+        "probability": 0.84,
+        "line": "crowded \u2014 a correct finding here likely duplicates someone (P\u22480.84)",
+        "factors": {
+          "published_audits": 5,
+          "bounty_engagement": "high",
+          "deployment_age_days": 1330.9
+        }
+      },
+      "ev": {
+        "p_bug": 0.22,
+        "p_find": 0.6,
+        "p_nobody_first": 0.16,
+        "payout_usd": 43035.86,
+        "cost_usd": 1520.0,
+        "expected_value_usd": -611.08,
+        "rank_score": -611.08
+      },
+      "prior_art": {
+        "protocol": "aave-v3",
+        "published_audits": [
+          {
+            "auditor": "OpenZeppelin",
+            "year": 2022,
+            "url": "https://github.com/aave/aave-v3-core/tree/master/audits"
+          },
+          {
+            "auditor": "Trail of Bits",
+            "year": 2022,
+            "url": "https://github.com/aave/aave-v3-core/tree/master/audits"
+          },
+          {
+            "auditor": "SigmaPrime",
+            "year": 2022,
+            "url": "https://github.com/aave/aave-v3-core/tree/master/audits"
+          },
+          {
+            "auditor": "PeckShield",
+            "year": 2022,
+            "url": "https://github.com/aave/aave-v3-core/tree/master/audits"
+          },
+          {
+            "auditor": "Certora (formal)",
+            "year": 2022,
+            "url": "https://github.com/aave/aave-v3-core/tree/master/certora"
+          }
+        ],
+        "competitions": [],
+        "bounty_engagement": "high",
+        "fork_of_heavily_reviewed": false,
+        "is_itself_heavily_forked": true,
+        "notes": "One of the most-reviewed DeFi codebases. Core is thin residue; the interesting surface is new listings, new networks, and periphery adapters, not the Pool logic. Verify audit URLs at promotion."
+      },
+      "incidents": [],
+      "decision": "REJECTED \u2014 sub-threshold EV $-611 (crowded/low-yield)"
+    }
+  ]
+}

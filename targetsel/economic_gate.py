@@ -55,6 +55,22 @@ def sum_live_value(es: EtherscanV2, prices: Prices, value_addresses: list,
             sources.append({"chain": cid, "address": v["address"],
                             "asset": chains.by_id(cid).symbol, "amount": round(amt, 4),
                             "amount_usd": round(usd, 2)})
+        elif v["kind"] == "supply_as_native":
+            # value = token.totalSupply() priced as the chain's native coin.
+            # For a 1:1-backed rebasing claim (e.g. stETH), totalSupply IS the
+            # pooled native under protocol control — the real number, read live.
+            token = v["token"]
+            supply = es.token_total_supply(cid, token)
+            dec = es.token_decimals(cid, token)
+            amt = supply / (10 ** dec)
+            px = prices.native_usd(cid)
+            usd = amt * px if px else 0.0
+            if px is None:
+                unpriced.append(f"{v.get('symbol','token')} supply on chain {cid} unpriced")
+            total += usd
+            sources.append({"chain": cid, "address": v.get("address", token),
+                            "asset": v.get("symbol", "supply"), "amount": round(amt, 4),
+                            "amount_usd": round(usd, 2)})
         elif v["kind"] == "token":
             token = v["token"]
             bal = es.token_balance(cid, token, v["address"])

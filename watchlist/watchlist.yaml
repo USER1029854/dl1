@@ -58,9 +58,11 @@ protocols:
     watch_proxy: true
   value_addresses:
   - chain: 1
-    kind: native
+    kind: supply_as_native
+    token: '0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84'
     address: '0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84'
-    note: buffered ETH in stETH contract (lower bound; total pooled ~ stETH.totalSupply)
+    symbol: stETH
+    note: stETH totalSupply = total pooled ETH under Lido, priced 1:1 as ETH (the real live value)
 - name: morpho-blue
   program: morpho
   category: lending
