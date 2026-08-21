@@ -1,0 +1,95 @@
+protocols:
+- name: aave-v3
+  program: aave-v3
+  category: lending
+  value_model: "Reserves live in the aToken contracts, not the Pool \u2014 the Pool itself holds dust.\
+    \ Live value = sum of each reserve's underlying held by its aToken. Audit value = any path that mints/burns\
+    \ aTokens or moves reserves without matching debt, or that corrupts the interest-rate/health accounting.\n"
+  prior_art_file: data/prior_art/aave-v3.json
+  deployments:
+  - chain: 1
+    address: '0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2'
+    role: Pool
+    watch_proxy: true
+  - chain: 137
+    address: '0x794a61358D6845594F94dc1DB02A252b5b4814aD'
+    role: Pool
+    watch_proxy: true
+  - chain: 42161
+    address: '0x794a61358D6845594F94dc1DB02A252b5b4814aD'
+    role: Pool
+    watch_proxy: true
+  - chain: 10
+    address: '0x794a61358D6845594F94dc1DB02A252b5b4814aD'
+    role: Pool
+    watch_proxy: true
+  - chain: 8453
+    address: '0xA238Dd80C259a72e81d7e4664a9801593F98d1c5'
+    role: Pool
+    watch_proxy: true
+  - chain: 43114
+    address: '0x794a61358D6845594F94dc1DB02A252b5b4814aD'
+    role: Pool
+    watch_proxy: true
+  value_addresses:
+  - chain: 1
+    kind: token
+    token: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48'
+    address: '0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c'
+    symbol: USDC
+    note: aEthUSDC holds the USDC reserve
+  - chain: 1
+    kind: token
+    token: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'
+    address: '0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8'
+    symbol: WETH
+    note: aEthWETH holds the WETH reserve
+- name: lido
+  program: lido
+  category: lst
+  value_model: stETH is a rebasing claim on ETH staked via the node-operator registry. Live value here
+    sums the buffered ETH held by the stETH contract (a lower bound; total pooled ETH ~ stETH.totalSupply,
+    ~9.5M ETH). Audit value = share/ETH accounting, the withdrawal queue, and the oracle report path.
+  prior_art_file: data/prior_art/lido.json
+  deployments:
+  - chain: 1
+    address: '0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84'
+    role: stETH
+    watch_proxy: true
+  value_addresses:
+  - chain: 1
+    kind: native
+    address: '0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84'
+    note: buffered ETH in stETH contract (lower bound; total pooled ~ stETH.totalSupply)
+- name: morpho-blue
+  program: morpho
+  category: lending
+  value_model: 'Morpho Blue is an immutable singleton; markets are isolated. Live value = sum of loan+collateral
+    token balances held by the singleton. Audit value = the singleton''s accounting (immutable, heavily
+    reviewed -> price duplicate risk high) OR any newly-deployed vault/adapter on top (fresher, thinner
+    coverage -> the interesting surface).
+
+    '
+  prior_art_file: data/prior_art/morpho-blue.json
+  deployments:
+  - chain: 1
+    address: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb'
+    role: MorphoBlue (immutable)
+    watch_proxy: false
+  - chain: 8453
+    address: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb'
+    role: MorphoBlue (immutable)
+    watch_proxy: false
+  value_addresses:
+  - chain: 1
+    kind: token
+    token: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48'
+    address: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb'
+    symbol: USDC
+    note: loan/collateral USDC held by the singleton
+  - chain: 1
+    kind: token
+    token: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'
+    address: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb'
+    symbol: WETH
+    note: WETH held by the singleton

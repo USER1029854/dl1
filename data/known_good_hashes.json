@@ -1,0 +1,8 @@
+{
+  "_comment": "Hard-exclusion set: byte-identical (or structurally-identical) known-good templates. Auditing an unmodified clone spends budget on a solved problem. 'nometa_hash' matches exact logic (metadata stripped); 'skeleton_hash' matches address/constant-parameterized templates (minimal proxies, factory pairs). Regenerate with: python -m targetsel gen-hashes.",
+  "entries": [
+    {"name": "UniswapV2Pair", "match": "nometa_hash", "value": "sha256:0b09ff20a879ebffb4348851a7a95117d3482e44a6791f8da3d72f91af3e9915", "note": "canonical Uniswap V2 pair runtime; all pairs identical", "source_addr": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc", "chain": 1},
+    {"name": "UniswapV2Pair", "match": "skeleton_hash", "value": "sha256:3446e288b464222268cc6575cded6bf072b55e5959913f9ff777793211540423", "note": "structural skeleton of Uniswap V2 pair", "source_addr": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc", "chain": 1},
+    {"name": "EIP1167-minimal-proxy", "match": "skeleton_hash", "value": "sha256:fa3bac184445eb1767d6e34c62c1da91f31b77bef846cfe4153ed7b5f016f43b", "note": "EIP-1167 clone; skeleton constant across all clone targets", "source_addr": "synthetic", "chain": 0}
+  ]
+}

@@ -1,0 +1,11 @@
+# Target queue — 2026-08-21T11:30:37+00:00  (etherscan+blockscout requests: 115)
+
+Promoted 0 / considered 3. Keep it short: a stage that promotes forty a week has deferred the decision.
+
+
+## Considered and NOT promoted (logged as negatives):
+  - aave-v3: sub-threshold EV $-611 (dup-risk 0.84, payout≈$43,036, cost≈$1,520) — correct to skip a crowded/low-yield target
+  - lido: no selector fired (mechanical)
+  - morpho-blue: no selector fired (mechanical)
+
+Dossiers written to out/queue/  (JSON + Markdown)

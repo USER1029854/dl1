@@ -1,0 +1,4 @@
+## instrument base-rates after 4 promotions + recorded outcomes
+  freshness      promoted=2 hit_rate=1.0 pay_rate=1.0 roi=46.368 paid=$63,000
+  config-drift   promoted=2 hit_rate=0.0 pay_rate=0.0 roi=-1.0 paid=$0
+=> freshness carries the yield; config-drift is (so far) ceremony -> candidate to retire.

@@ -1,0 +1,15 @@
+{
+  "protocol": "lido",
+  "published_audits": [
+    {"auditor": "MixBytes", "year": 2023, "url": "https://github.com/lidofinance/audits"},
+    {"auditor": "Statemind", "year": 2023, "url": "https://github.com/lidofinance/audits"},
+    {"auditor": "Certora (formal)", "year": 2023, "url": "https://github.com/lidofinance/audits"}
+  ],
+  "competitions": [
+    {"venue": "immunefi-boost/oz", "year": 2023, "entrants_estimate": 100}
+  ],
+  "bounty_engagement": "high",
+  "fork_of_heavily_reviewed": false,
+  "is_itself_heavily_forked": false,
+  "notes": "Withdrawal + oracle paths heavily reviewed. Verify audit index at promotion."
+}

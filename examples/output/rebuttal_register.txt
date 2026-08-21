@@ -1,0 +1,13 @@
+## rebuttal register — recurring shapes (>=3 unrelated targets)
+{
+  "shape": "deposit rounds shares UP when totalSupply==0",
+  "guard": "require(shares >= MIN_SHARES) dead-shares check",
+  "distinct_targets": 4,
+  "targets": [
+    "lrt-C",
+    "market-D",
+    "vault-A",
+    "vault-B"
+  ],
+  "action": "derive a selector for this class"
+}

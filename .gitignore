@@ -1,0 +1,19 @@
+# Secrets — keys NEVER belong in the repo
+.env
+.env.*
+*.key
+secrets*
+**/secret*
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+# Local run artifacts (state snapshots, logs) — keep examples/ only
+out/*.jsonl
+out/state/
+!out/.gitkeep
+examples/output/_*

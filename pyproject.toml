@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "targetsel"
+version = "0.1.0"
+description = "Upstream target selection for a two-stage smart-contract audit pipeline (read-only)."
+requires-python = ">=3.10"
+dependencies = ["requests>=2.28", "PyYAML>=6.0"]
+
+[project.scripts]
+targetsel = "targetsel.__main__:main"
+
+[tool.setuptools]
+packages = ["targetsel", "targetsel.clients", "targetsel.selectors"]

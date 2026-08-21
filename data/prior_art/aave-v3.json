@@ -1,0 +1,15 @@
+{
+  "protocol": "aave-v3",
+  "published_audits": [
+    {"auditor": "OpenZeppelin", "year": 2022, "url": "https://github.com/aave/aave-v3-core/tree/master/audits"},
+    {"auditor": "Trail of Bits", "year": 2022, "url": "https://github.com/aave/aave-v3-core/tree/master/audits"},
+    {"auditor": "SigmaPrime", "year": 2022, "url": "https://github.com/aave/aave-v3-core/tree/master/audits"},
+    {"auditor": "PeckShield", "year": 2022, "url": "https://github.com/aave/aave-v3-core/tree/master/audits"},
+    {"auditor": "Certora (formal)", "year": 2022, "url": "https://github.com/aave/aave-v3-core/tree/master/certora"}
+  ],
+  "competitions": [],
+  "bounty_engagement": "high",
+  "fork_of_heavily_reviewed": false,
+  "is_itself_heavily_forked": true,
+  "notes": "One of the most-reviewed DeFi codebases. Core is thin residue; the interesting surface is new listings, new networks, and periphery adapters, not the Pool logic. Verify audit URLs at promotion."
+}

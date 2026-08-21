@@ -1,0 +1,16 @@
+{
+  "_comment": "Payment-venue registry for the economic gate. Ceilings and scope MOVE; every entry carries verify_at_promotion=true and an as_of date. These are leads, not guarantees — the dossier records the number read at promotion time, not this seed. max_critical_usd / severity_floor_usd are in USD. pays_on_disclosure marks protocols with a demonstrated history of paying even without a formal live program.",
+  "as_of": "2026-08-21",
+  "programs": [
+    {"protocol": "aave-v3",   "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/aave/",     "max_critical_usd": 1000000,  "severity_floor_usd": 20000, "scope_url": "https://immunefi.com/bug-bounty/aave/scope/", "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "Aave v3 core; scope enumerates core pool + periphery, excludes governance UI"},
+    {"protocol": "lido",      "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/lido/",      "max_critical_usd": 2000000,  "severity_floor_usd": 10000, "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "stETH / withdrawal / oracle contracts in scope"},
+    {"protocol": "sky-maker", "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/makerdao/",  "max_critical_usd": 10000000, "severity_floor_usd": 10000, "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "one of the largest ceilings; core + allocation system"},
+    {"protocol": "optimism",  "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/optimism/",  "max_critical_usd": 2000042, "severity_floor_usd": 20000, "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "OP Stack bridge + fault proofs; L1 contracts high value"},
+    {"protocol": "arbitrum",  "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/arbitrum/",  "max_critical_usd": 2000000,  "severity_floor_usd": 10000, "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "Nitro + bridge"},
+    {"protocol": "compound-v3","venue": "immunefi","url": "https://immunefi.com/bug-bounty/compound/",  "max_critical_usd": 150000,   "severity_floor_usd": 1000,  "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "Comet markets; note modest ceiling vs audit cost"},
+    {"protocol": "curve",     "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/curvefinance/","max_critical_usd": 250000,  "severity_floor_usd": 2000,  "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "stableswap/crypto pools + factory"},
+    {"protocol": "balancer",  "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/balancer/",  "max_critical_usd": 1000000,  "severity_floor_usd": 1000,  "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "vault + pools"},
+    {"protocol": "uniswap",   "venue": "cantina",  "url": "https://cantina.xyz/bounties",               "max_critical_usd": 15500000, "severity_floor_usd": 5000,  "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "v4 pool manager + hooks; verify current venue/scope, has shifted between platforms"},
+    {"protocol": "morpho",    "venue": "immunefi", "url": "https://immunefi.com/bug-bounty/morpho/",    "max_critical_usd": 2500000,  "severity_floor_usd": 1000,  "pays_on_disclosure": true, "verify_at_promotion": true, "notes": "Morpho Blue + vaults; immutable core"}
+  ]
+}

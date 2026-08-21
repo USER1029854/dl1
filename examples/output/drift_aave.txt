@@ -1,0 +1,8 @@
+## config-drift — aave-v3  (fired=True, strength=0.4)
+  ethereum     impl 0x728a138a4823392c2efa55e028d434f526fe03cf  skel …f7593a4618  21134B
+  polygon      impl 0x6030db989d47cd74fc17bb6f4fcd3a8b29fee57e  skel …f7593a4618  21134B
+  arbitrum     impl 0xf05fd3cc911b4c5e36e53c00354f645e22922c9a  skel …45b0deaf9c  22430B
+  optimism     impl 0x66185e53343336d4faea5317d1fcca103dd4088d  skel …45b0deaf9c  22430B
+  base         impl 0xa4abc5fcba6d0d7e3d144d6dbf6cb6128599dfdb  skel …45b0deaf9c  22430B
+  avalanche    UNREADABLE: EtherscanError: proxy.eth_getCode: NOTOK :: Free API access is not sup
+basis: impl skeleton differs across 5 readable deployments: 2 distinct logic groups; minority = ['ethereum', 'polygon']  [balanced split -> likely INTENDED variant, price low]

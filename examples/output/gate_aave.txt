@@ -1,0 +1,8 @@
+## Economic gate — aave-v3
+1. payment venue : immunefi  (https://immunefi.com/bug-bounty/aave/)
+2. ceiling       : $1,000,000   (floor $20,000; est cost $1,520)
+3. live value now: $988,168,053
+     - [1] 0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c USDC: 177347374.154 (~$177,347,374)
+     - [1] 0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8 WETH: 340119.3318 (~$810,820,679)
+4. scope         : unknown
+=> gate PASS

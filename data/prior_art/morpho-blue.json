@@ -1,0 +1,16 @@
+{
+  "protocol": "morpho-blue",
+  "published_audits": [
+    {"auditor": "Spearbit", "year": 2023, "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"},
+    {"auditor": "Cantina", "year": 2023, "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"},
+    {"auditor": "OpenZeppelin", "year": 2023, "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"},
+    {"auditor": "Certora (formal)", "year": 2023, "url": "https://github.com/morpho-org/morpho-blue/tree/main/audits"}
+  ],
+  "competitions": [
+    {"venue": "cantina", "year": 2023, "entrants_estimate": 200}
+  ],
+  "bounty_engagement": "high",
+  "fork_of_heavily_reviewed": false,
+  "is_itself_heavily_forked": true,
+  "notes": "Immutable singleton is a solved problem for duplicate purposes; drift the attention to vaults/adapters built ON it, which are fresher and thinner-reviewed."
+}
